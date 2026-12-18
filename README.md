@@ -310,6 +310,17 @@ npx wrangler pages project create omarchy-computer-use --production-branch main 
 npx wrangler pages deploy site/dist --project-name omarchy-computer-use --branch main
 ```
 
+The custom domain was attached with the Cloudflare CLI and a proxied `CNAME` in the
+`ventrion.dev` zone, as for the other `*.ventrion.dev` sites:
+
+```sh
+cf pages domains create omarchy-computer-use --name omarchy-computer-use.ventrion.dev
+cf dns records create --zone ventrion.dev --body '{"type":"CNAME","name":"omarchy-computer-use","content":"omarchy-computer-use.pages.dev","proxied":true,"ttl":1}'
+```
+
+`site/static/og.png`, the social preview card, is rendered from `site/og.svg` with
+`rsvg-convert -w 1200 -h 630`.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
