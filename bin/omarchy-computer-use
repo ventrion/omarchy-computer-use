@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Launcher for omarchy-computer-use; works through a symlink from anywhere on PATH."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+
+from omarchy_computer_use.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())

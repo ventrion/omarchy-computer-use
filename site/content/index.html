@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omarchy Computer Use — let your coding agent use your desktop</title>
+  <meta name="description" content="One MCP server, written in plain Python, that lets ZCode, Claude Code, Codex or opencode see the Omarchy screen, click, type, press hotkeys and manage windows. Nothing to install beyond what Omarchy already ships.">
+  <link rel="canonical" href="https://omarchy-computer-use.ventrion.dev/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07090d">
+  <meta name="author" content="ventrion">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://omarchy-computer-use.ventrion.dev/">
+  <meta property="og:site_name" content="Omarchy Computer Use">
+  <meta property="og:title" content="Omarchy Computer Use — let your coding agent use your desktop">
+  <meta property="og:description" content="One MCP server, written in plain Python, that lets ZCode, Claude Code, Codex or opencode see the Omarchy screen, click, type, press hotkeys and manage windows. Nothing to install beyond what Omarchy already ships.">
+  <meta property="og:image" content="https://omarchy-computer-use.ventrion.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omarchy Computer Use: one MCP server between your coding agent and your Hyprland desktop">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Omarchy Computer Use — let your coding agent use your desktop">
+  <meta name="twitter:description" content="See the screen, click, type, press hotkeys and manage windows from ZCode, Claude Code, Codex or opencode. Plain Python, no dependencies.">
+  <meta name="twitter:image" content="https://omarchy-computer-use.ventrion.dev/og.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/page.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5.5 3.5l13 5.6-5.7 2-2 5.7-5.3-13.3Z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M6.5 13.5h.01M17 13.5h.01M9.5 13.5h5"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="8.5" rx="1.6"/><rect x="10" y="13.5" width="11" height="6.5" rx="1.6"/><path d="M14 12.5v1M10 8.5h4"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5.5" y="4" width="13" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 12h6M9 15.5h4"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top"><img src="/favicon.svg" alt="">Omarchy Computer Use</a>
+      <nav class="site-nav" id="site-menu" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#tools">Tools</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#harnesses">Harnesses</a>
+        <a href="#safety">Safety</a>
+      </nav>
+      <div class="header-actions">
+        <a class="gh-link" href="https://github.com/ventrion/omarchy-computer-use"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#verified">What is verified</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#using">Using it</a></li>
+        <li><a href="#tools">The 20 tools</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#harnesses">Harnesses</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <article>
+        <section class="hero" id="top">
+          <p class="eyebrow">Open source · MCP · for Omarchy</p>
+          <h1>Let your coding agent use your desktop.</h1>
+          <p class="lead">Omarchy Computer Use gives ZCode, Claude Code, Codex or opencode eyes and hands on your Hyprland desktop. It sees the screen, clicks, types, presses Omarchy's hotkeys and manages windows — one small server in plain Python, with nothing to install beyond what Omarchy already ships.</p>
+          <div class="buttons">
+            <a class="button button-primary" href="#install">Install in two minutes</a>
+            <a class="button button-ghost" href="https://github.com/ventrion/omarchy-computer-use"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
+          </div>
+
+          <div class="pipeline" role="img" aria-label="An agent harness talks over MCP to the omarchy-computer-use server, which drives Hyprland through Wayland virtual devices, hyprctl, grim, tesseract and wl-clipboard.">
+            <div class="stage">
+              <h4>Agent harness</h4>
+              <ul><li>ZCode</li><li>Claude Code</li><li>Codex</li><li>opencode</li><li>any MCP client</li></ul>
+            </div>
+            <div class="flow">MCP<br>stdio</div>
+            <div class="stage is-server">
+              <h4>omarchy-computer-use</h4>
+              <ul><li>{{tool_count}} tools</li><li>virtual pointer</li><li>virtual keyboard</li><li>hyprctl</li><li>grim</li><li>tesseract</li><li>wl-clipboard</li></ul>
+            </div>
+            <div class="flow">Wayland<br>IPC</div>
+            <div class="stage">
+              <h4>Omarchy on Hyprland</h4>
+              <ul><li>windows</li><li>workspaces</li><li>hotkeys</li><li>clipboard</li><li>apps</li></ul>
+            </div>
+          </div>
+
+          <div class="facts">
+            <div class="fact"><b>{{tool_count}}</b><span>MCP tools</span></div>
+            <div class="fact"><b>1</b><span>command to install</span></div>
+            <div class="fact"><b>0</b><span>dependencies</span></div>
+            <div class="fact"><b>Python</b><span>standard library only</span></div>
+            <div class="fact"><b>0.57+</b><span>Hyprland on Wayland</span></div>
+          </div>
+        </section>
+
+        <section id="features">
+          <div class="section-head">
+            <p class="kicker">Features</p>
+            <h2>Everything a person can do with a mouse and a keyboard</h2>
+            <p>Built for exactly one job: operating an Omarchy desktop the way its user would, and telling the agent what happened.</p>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+              <h3>See</h3>
+              <p>A picture of the whole screen, one window or a region — at quarter scale for a cheap overview, at twice the native resolution for small text. OCR reads what is written and says where to click for it.</p>
+            </div>
+            <div class="card">
+              <svg class="icon" aria-hidden="true"><use href="#i-cursor"/></svg>
+              <h3>Point and click</h3>
+              <p>Warps, single, double and triple clicks, modifier clicks, drags and wheel. One coordinate system in logical pixels: where a point is in the picture is where the click lands.</p>
+            </div>
+            <div class="card">
+              <svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>
+              <h3>Type real keys</h3>
+              <p>A virtual keyboard with a genuine keymap sends the keycodes the physical one would. Omarchy's Super+2, Super+S and Super+Q fire, and so does every shortcut an application binds itself.</p>
+            </div>
+            <div class="card">
+              <svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>
+              <h3>Windows and workspaces</h3>
+              <p>Focus, close, minimize, make fullscreen, float, pin, move, resize, switch. Each call answers with the state it produced, so the agent never has to guess whether it worked.</p>
+            </div>
+            <div class="card">
+              <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+              <h3>Speak Omarchy</h3>
+              <p>Run the <code>omarchy</code> command line for themes, settings and layout, launch apps by name, and use Omarchy's scratchpad and minimized windows like any other.</p>
+            </div>
+            <div class="card">
+              <svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg>
+              <h3>Careful with the clipboard</h3>
+              <p>Long or non-English text is pasted instead of typed, and the clipboard is put back afterwards. Internal copies are marked sensitive, so they never enter Omarchy's clipboard history.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <h3>A cheap pair of eyes</h3>
+              <p>Pictures are the expensive part of using a desktop. The <code>ui-vision</code> subagent looks at a saved screenshot on a small, cheap model and answers in JSON with screen coordinates. The main model reads a picture itself only to judge details.</p>
+            </div>
+            <pre><code>{"answer": "A settings dialog with a search field.",
+ "elements": [{"name": "Search field",
+              "center": [721, 214],
+              "box": [512, 202, 418, 24]}],
+ "text": ["Settings", "Search"],
+ "confidence": "high"}</code></pre>
+          </div>
+        </section>
+
+        <section id="verified">
+          <div class="section-head">
+            <p class="kicker">What is verified</p>
+            <h2>Tested against the real thing</h2>
+            <p>Every claim below was checked on a live Omarchy desktop, not inferred from documentation.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Part</th><th>How it was verified</th></tr></thead>
+              <tbody>
+                <tr><td>Pointer</td><td>A test page reports every pointer event it receives; what was injected is compared with what the application got.</td></tr>
+                <tr><td>Keyboard and hotkeys</td><td>Super+2, Super+S and Super+Q fire from the virtual keyboard; shifted characters arrive as typed.</td></tr>
+                <tr><td>Windows and workspaces</td><td>Focus, minimize, fullscreen, move and switch, each checked against Hyprland's state afterwards.</td></tr>
+                <tr><td>Seeing and OCR</td><td>The same suite, and a real browser steered in a fresh tab: type, find, click, scroll, navigate.</td></tr>
+                <tr><td>Clipboard</td><td>Paste and restore, with Omarchy's clipboard-history file verified unchanged afterwards.</td></tr>
+                <tr><td>ZCode</td><td>A session with the tools, the skill and the <code>ui-vision</code> agent answering correctly.</td></tr>
+                <tr><td>Codex</td><td>End to end: tools called, the picture reached the model, the vision agent ran on <code>gpt-6-luna</code>.</td></tr>
+                <tr><td>opencode</td><td>Its service connects and lists all {{tool_count}} tools.<span class="badge">no model run yet</span></td></tr>
+                <tr><td>Claude Code</td><td>Registered and listed by its own CLI.<span class="badge">model run pending</span></td></tr>
+                <tr><td>Test suites</td><td>60/60 live checks · 17/17 smoke checks · 41/41 installer checks.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="install">
+          <div class="section-head">
+            <p class="kicker">Install</p>
+            <h2>One command, into every harness you have</h2>
+            <p>The installer finds the agent harnesses on the machine and gives each one the server, a skill with the workflow, and — where it has subagents — the vision agent.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Get the code and check your machine</h3>
+              <p>It can live anywhere. It needs Omarchy with Hyprland 0.57 or later, the tools Omarchy ships anyway, and the system Python 3.11 or later. <code>doctor</code> says whether every part works before anything is installed.</p>
+              <pre><code><span class="k">git</span> clone https://github.com/ventrion/omarchy-computer-use.git
+<span class="k">cd</span> omarchy-computer-use
+./bin/omarchy-computer-use doctor</code></pre>
+            </li>
+            <li>
+              <h3>Install</h3>
+              <p>With no arguments it installs into every harness it detects. <code>--dry-run</code> shows what would change first; every configuration file is backed up before it is rewritten, and running it again changes nothing.</p>
+              <pre><code>omarchy-computer-use install
+omarchy-computer-use install --harness codex  <span class="c"># or name them</span>
+omarchy-computer-use install --dry-run        <span class="c"># show what would change</span>
+omarchy-computer-use harnesses                <span class="c"># detected, and in place</span></code></pre>
+            </li>
+            <li>
+              <h3>Ask</h3>
+              <p>Start a new session in any of those harnesses and say what you want done on the desktop. It has the <code>desktop</code> tools from now on.</p>
+              <pre><code><span class="c">You</span>  Open the browser and find the Hyprland wiki page on virtual keyboards.</code></pre>
+            </li>
+          </ol>
+        </section>
+
+        <section id="using">
+          <div class="section-head">
+            <p class="kicker">Using it</p>
+            <h2>From a harness, or from a shell</h2>
+          </div>
+          <div class="prose">
+            <h3 class="sub">From a harness</h3>
+            <p>Ask for something on the desktop: <em>open the browser and …</em>, <em>close that window</em>, <em>click Sign in</em>, <em>switch to workspace 3</em>. A session started after installation has three things: the tools of the <code>desktop</code> MCP server, the skill <code>omarchy-computer-use</code> with the workflow (look, act, verify), and the <code>ui-vision</code> subagent for cheap looks at a saved picture. Whether a tool call asks first is the harness's decision: ZCode in an approval mode asks before the first call to each tool, Codex follows its <code>approval_policy</code>, Claude Code its permission settings.</p>
+            <p>This is roughly what a session looks like:</p>
+          </div>
+          <pre><code><span class="t">switch_workspace</span>  special:scratchpad          <span class="r">→ the browser appears over whatever was on screen</span>
+<span class="t">press_key</span>         ctrl+l                      <span class="r">→ the address bar has focus</span>
+<span class="t">type_text</span>         hyprland virtual keyboard
+<span class="t">press_key</span>         Return
+<span class="t">find_text</span>         "Virtual keyboard", 5 s     <span class="r">→ found; first match centred at (412, 318)</span>
+<span class="t">screenshot</span>        scale 0.25                  <span class="r">→ a small overview to confirm the page</span></code></pre>
+          <div class="prose">
+            <h3 class="sub">From a shell</h3>
+            <p>Every action is also a command that prints one JSON document.</p>
+          </div>
+          <pre><code>omarchy-computer-use state                         <span class="c"># screen, workspaces, windows, cursor</span>
+omarchy-computer-use shot --out /tmp/s.png         <span class="c"># a picture</span>
+omarchy-computer-use click 720 450
+omarchy-computer-use key ctrl+shift+t
+omarchy-computer-use find "Sign in"                <span class="c"># where to click for that text</span>
+omarchy-computer-use manage close google-chrome
+omarchy-computer-use doctor                        <span class="c"># check every part</span></code></pre>
+        </section>
+
+        <section id="tools">
+          <div class="section-head">
+            <p class="kicker">Tools</p>
+            <h2>{{tool_count}} tools, one coordinate system</h2>
+            <p>Exactly what the server offers, read from its source when this page is built. A star marks a required parameter; <code>= value</code> is the default. Tools marked <em>read-only</em> carry the MCP annotation that lets a harness skip asking for them.</p>
+          </div>
+          {{tools}}
+          <p class="params-note">Hover a parameter for its description. Tools prefixed <code>mcp__desktop__</code> are the same tools, named the way ZCode and Claude Code present them.</p>
+        </section>
+
+        <section id="how-it-works">
+          <div class="section-head">
+            <p class="kicker">How it works</p>
+            <h2>Plain protocols, no daemon, no root</h2>
+            <p>The server speaks to the compositor Hyprland already exposes. There is no driver, no uinput device and no system package — each session of a harness starts its own small process.</p>
+          </div>
+          <div class="prose">
+            <h3 class="sub">Input</h3>
+            <p><strong>Pointer.</strong> Hyprland implements <code>zwlr_virtual_pointer_v1</code>. An absolute motion is sent in a frame the size of the whole layout, so the coordinates are screen pixels. Buttons and wheel are Linux evdev codes.</p>
+            <p><strong>Keyboard.</strong> Omarchy ships <code>wtype</code>, but it types every symbol on remapped keycodes of its own keymap, so no Hyprland bind ever fires from it. This server uploads a genuine keymap to a <code>zwp_virtual_keyboard_v1</code> instead and sends the keycodes the physical keyboard would send. Three details make that work:</p>
+            <ul>
+              <li>A file-descriptor argument takes <strong>no bytes</strong> in a Wayland request; it travels only in the ancillary data of the same message.</li>
+              <li>The <code>key</code> argument is a <strong>Linux evdev code</strong>; the compositor adds 8 to get the xkb keycode.</li>
+              <li>Hyprland updates a virtual keyboard's modifier state only from the protocol's <code>modifiers</code> request, so Shift, Ctrl, Alt and Super are reported as xkb masks rather than pressed.</li>
+            </ul>
+            <p>Text the layout lacks (ü, ✓, emoji) still goes through <code>wtype</code>, which is fine for text.</p>
+
+            <h3 class="sub">Windows and workspaces</h3>
+            <p>Everything goes through <code>hyprctl</code>. Hyprland 0.57 replaced its string dispatchers with Lua expressions, so focusing a window is <code>hyprctl dispatch "hl.dsp.focus({ window = 'address:0x…' })"</code>. A dispatch for a window that cannot be found is silently ignored, which is why every action re-reads the state and reports what is actually true.</p>
+
+            <h3 class="sub">Seeing</h3>
+            <p><code>grim</code> captures the logical layout: <code>-s 1</code> is exactly the coordinate grid, <code>-s 0.5</code> a cheap overview and <code>-s 2</code> the native resolution for small text. OCR is <code>tesseract</code> on a 2× capture.</p>
+
+            <h3 class="sub">Clipboard</h3>
+            <p>Omarchy's shell records every copy in a clipboard history and re-offers the last entry once its owner is gone. Internal writes therefore offer <code>x-kde-passwordManagerHint</code>, which Omarchy treats as sensitive: nothing is recorded and nothing is re-offered. <code>wl-copy</code> cannot offer that type alongside text, so the server owns the selection itself as a <code>wl_data_source</code>. A clipboard holding an image or a file list is never replaced: text is typed instead.</p>
+
+            <h3 class="sub">What a harness can rely on</h3>
+            <ul>
+              <li>The server echoes whichever MCP <code>protocolVersion</code> the client asks for.</li>
+              <li>A tool that fails answers with <code>isError</code> and an explanation, not with a protocol error.</li>
+              <li>It finds the session's sockets itself when a harness starts it with a bare environment — Codex passes little more than <code>HOME</code> and <code>PATH</code>.</li>
+              <li>It works from any working directory, so the project can move.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="harnesses">
+          <div class="section-head">
+            <p class="kicker">Harnesses</p>
+            <h2>Meets each harness the way it likes</h2>
+            <p>The same server, skill and vision agent, placed and registered in the form each harness reads.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Harness</th><th>Server registered in</th><th>Vision agent</th><th>Default model</th></tr></thead>
+              <tbody>
+                <tr><td>ZCode</td><td><code>mcp.servers.desktop</code> in <code>~/.zcode/cli/config.json</code></td><td><code>~/.zcode/agents/ui-vision.md</code></td><td><code>GLM-5.3-Flash</code> on the coding plan</td></tr>
+                <tr><td>Claude Code</td><td><code>claude mcp add-json --scope user</code>, kept in <code>~/.claude.json</code></td><td><code>~/.claude/agents/ui-vision.md</code></td><td><code>haiku</code></td></tr>
+                <tr><td>Codex</td><td><code>codex mcp add</code>, kept in <code>~/.codex/config.toml</code></td><td><code>~/.codex/agents/ui-vision.toml</code></td><td><code>gpt-6-luna</code>, low reasoning</td></tr>
+                <tr><td>opencode</td><td><code>mcp.servers.desktop</code> in <code>~/.config/opencode/opencode.json</code></td><td>—</td><td>—</td></tr>
+                <tr><td>Anything else</td><td><code>install --harness generic</code> prints the entry</td><td>copy the files from <code>integrations/</code></td><td>your choice</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose">
+            <ul>
+              <li>Every harness starts the same command, <code>~/.local/bin/omarchy-computer-use mcp</code>.</li>
+              <li>One skill file serves all of them; it names the tools bare and says the harness may prefix them.</li>
+              <li><code>--vision-model</code> picks another model per harness: <code>--vision-model claude-code=sonnet</code>.</li>
+              <li>On Omarchy, <code>claude</code> and <code>codex</code> are wrappers that start on the <em>selected account's</em> configuration home. The installer resolves that home exactly as the wrapper does.</li>
+              <li>Claude Code and Codex are registered through their own <code>mcp</code> commands, with the file backed up first; ZCode and opencode through a careful edit of a JSON file.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="safety">
+          <div class="section-head">
+            <p class="kicker">Safety</p>
+            <h2>Your desktop, your rules</h2>
+            <p>An agent that can click can also click the wrong thing. The design assumes that, and gives you the brakes.</p>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3>A brake you control</h3>
+              <p>While <code>~/.local/state/omarchy/computer-use.paused</code> exists, no input is sent. Bind a key to <code>touch</code> it and the agent loses the mouse and keyboard instantly, whatever it is doing.</p>
+            </div>
+            <div class="card">
+              <h3>Nothing while locked</h3>
+              <p>When Omarchy's lock screen is up, every tool that moves the pointer or touches the keyboard refuses and says so.</p>
+            </div>
+            <div class="card">
+              <h3>Receipts, not promises</h3>
+              <p>Every action answers with the state it produced. A click outside the screen, a chord that would trigger a Hyprland bind through the fallback keyboard, a window that cannot be found: each is an error with a reason, never a silent no-op.</p>
+            </div>
+            <div class="card">
+              <h3>Your clipboard stays yours</h3>
+              <p>Pastes back up the previous text and verify the restore. Internal copies are marked sensitive and never reach Omarchy's clipboard history. Non-text content is never overwritten.</p>
+            </div>
+            <div class="card">
+              <h3>Approval is the harness's</h3>
+              <p>The looking tools are annotated read-only. What needs asking is decided by the harness's own permission system, the same as for its shell.</p>
+            </div>
+            <div class="card">
+              <h3>Reversible</h3>
+              <p>Each configuration file is backed up before it is touched, <code>uninstall</code> takes every piece out again, and the launcher is one symbolic link.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="testing">
+          <div class="section-head">
+            <p class="kicker">Testing</p>
+            <h2>Three suites, all on the real thing or a faithful stand-in</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Suite</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td>Live suite</td><td>Opens a throwaway browser window on a page that reports every pointer, wheel, key and focus event it receives, and compares what was injected with what the application got. 60 checks, about 90 seconds; focus, workspace and cursor are restored at the end.</td></tr>
+                <tr><td>MCP smoke test</td><td>Starts the server the way a harness does — the launcher, an unrelated directory, a bare environment — and checks the handshake, the tool list, the keymap, a picture, error results and a clean exit, without touching the desktop.</td></tr>
+                <tr><td>Installer test</td><td>Runs <code>install</code> and <code>uninstall</code> against a fake home with stand-ins for <code>claude mcp</code> and <code>codex mcp</code>: what goes where, backups, a failing command, an unreadable configuration, further Omarchy accounts, taking it all out again.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code>/usr/bin/python3 tests/run_probe_tests.py     <span class="c"># the live suite</span>
+/usr/bin/python3 tests/mcp_smoke_test.py      <span class="c"># the server as a harness starts it</span>
+/usr/bin/python3 tests/install_test.py        <span class="c"># the installer, on a make-believe machine</span></code></pre>
+        </section>
+
+        <section id="limits">
+          <div class="section-head">
+            <p class="kicker">Limits</p>
+            <h2>Worth knowing before you rely on it</h2>
+          </div>
+          <div class="prose">
+            <ul class="checks">
+              <li>Written and tested on one machine: a single monitor at scale 2, Omarchy's default binds. Several monitors, scale 1 and other layouts or binds are untested; <code>doctor</code> reports the layout and the keys that toggle the scratchpad.</li>
+              <li>Each session of a harness runs its own server process with its own virtual devices. A client that is already running keeps the process it started; restart it to pick up a change.</li>
+              <li>You can use the desktop at the same time. The physical keyboard and mouse win ties, as they would for two people at one desk.</li>
+              <li>Text is typed as US keys. Other scripts go through the clipboard or <code>wtype</code>.</li>
+              <li>The vision agent is kept to the picture by its instructions, not by a tool list: harnesses differ in what a subagent may be denied.</li>
+              <li>Claude Code and opencode have not yet been driven with their own models; see <a href="#verified">what is verified</a>.</li>
+            </ul>
+          </div>
+          <div class="prose">
+            <h3 class="sub">What lives where</h3>
+            <p>Everything outside the repository is one link, one entry per configuration file, a skill and — where subagents exist — an agent file:</p>
+          </div>
+          <pre><code>~/.local/bin/omarchy-computer-use          <span class="c"># link to bin/omarchy-computer-use</span>
+~/.zcode/cli/config.json                     <span class="c"># mcp.servers.desktop</span>
+~/.zcode/skills/omarchy-computer-use/  ~/.zcode/agents/ui-vision.md
+~/.claude.json                               <span class="c"># mcpServers.desktop</span>
+~/.claude/skills/omarchy-computer-use/  ~/.claude/agents/ui-vision.md
+~/.codex/config.toml                         <span class="c"># [mcp_servers.desktop]</span>
+~/.codex/skills/omarchy-computer-use/   ~/.codex/agents/ui-vision.toml
+~/.config/opencode/opencode.json             <span class="c"># mcp.servers.desktop</span></code></pre>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Version {{version}}</span>
+      <a href="https://github.com/ventrion/omarchy-computer-use">Source</a>
+      <a href="https://github.com/ventrion/omarchy-computer-use/blob/main/LICENSE">MIT licence</a>
+      <a href="https://omarchy.org">Omarchy</a>
+      <p class="footer-note">An independent project, not affiliated with Omarchy, ZCode, Anthropic or OpenAI. Nothing on this page loads anything from a third party.</p>
+    </div>
+  </footer>
+</body>
+</html>
