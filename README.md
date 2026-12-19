@@ -77,13 +77,13 @@ anything is installed.
 ## Installing it into harnesses
 
 ```sh
-omarchy-computer-use install                         # every harness installed on this machine
-omarchy-computer-use install --harness codex        # or name them: zcode, claude-code, codex, opencode
-omarchy-computer-use install --dry-run              # only show what would change
-omarchy-computer-use install --vision-model claude-code=sonnet   # another model for the vision agent
-omarchy-computer-use install --harness generic      # prints what to register by hand elsewhere
-omarchy-computer-use harnesses                      # what is detected, and what is in place
-omarchy-computer-use uninstall [--harness …]        # takes it out again; the launcher stays
+./bin/omarchy-computer-use install                         # every harness installed on this machine
+./bin/omarchy-computer-use install --harness codex        # or name them: zcode, claude-code, codex, opencode
+./bin/omarchy-computer-use install --dry-run              # only show what would change
+./bin/omarchy-computer-use install --vision-model claude-code=sonnet   # another model for the vision agent
+./bin/omarchy-computer-use install --harness generic      # prints what to register by hand elsewhere
+./bin/omarchy-computer-use harnesses                      # what is detected, and what is in place
+./bin/omarchy-computer-use uninstall [--harness …]        # takes it out again; the launcher stays
 ```
 
 Running `install` again is harmless: it looks at every selected harness first, writes only
