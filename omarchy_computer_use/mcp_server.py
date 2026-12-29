@@ -103,7 +103,7 @@ TOOLS: list[dict[str, Any]] = [
                 **_picture_schema(),
             }
         ),
-        "annotations": {"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False},
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
     },
     {
         "name": "screenshot",
@@ -122,7 +122,8 @@ TOOLS: list[dict[str, Any]] = [
                 "path": {"type": "string", "description": "Also save the picture to this file path (ending in .jpg, .jpeg or .png)."},
             }
         ),
-        "annotations": {"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False},
+        # Not read-only: the optional `path` writes (and can overwrite) a file.
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": False},
     },
     {
         "name": "read_text",
@@ -132,7 +133,7 @@ TOOLS: list[dict[str, Any]] = [
             "center to click for it. Cheaper than looking at a picture when only the words matter."
         ),
         "inputSchema": _schema({"window": {"type": "string", "description": WINDOW_HELP}, "region": REGION_SCHEMA}),
-        "annotations": {"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False},
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
     },
     {
         "name": "find_text",
@@ -151,21 +152,21 @@ TOOLS: list[dict[str, Any]] = [
             },
             ("text",),
         ),
-        "annotations": {"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False},
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
     },
     {
         "name": "click",
         "title": "Click",
         "description": "Click at a screen position (or where the cursor is when x and y are left out). count 2 is a double click.",
         "inputSchema": _schema({**_point_schema(), "button": BUTTON_SCHEMA, "count": {"type": "integer", "minimum": 1, "maximum": 3, "default": 1}, "modifiers": MODIFIERS_SCHEMA}),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "move_mouse",
         "title": "Move the mouse",
         "description": "Move the pointer to a screen position without clicking.",
         "inputSchema": _schema(_point_schema(), ("x", "y")),
-        "annotations": {"idempotentHint": True, "openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
     },
     {
         "name": "drag",
@@ -181,7 +182,7 @@ TOOLS: list[dict[str, Any]] = [
             },
             ("x", "y", "to_x", "to_y"),
         ),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "scroll",
@@ -195,21 +196,21 @@ TOOLS: list[dict[str, Any]] = [
             },
             ("direction",),
         ),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "mouse_down",
         "title": "Press and hold a mouse button",
         "description": "Hold a button down for a drag made step by step with move_mouse; release it with mouse_up.",
         "inputSchema": _schema({"button": BUTTON_SCHEMA}),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "mouse_up",
         "title": "Release a mouse button",
         "description": "Release a button held with mouse_down, for a drag made step by step with move_mouse.",
         "inputSchema": _schema({"button": BUTTON_SCHEMA}),
-        "annotations": {"idempotentHint": True, "openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "type_text",
@@ -219,7 +220,7 @@ TOOLS: list[dict[str, Any]] = [
             {"text": {"type": "string", "description": "What to type. \\n presses Enter and \\t presses Tab."}, "window": {"type": "string", "description": "Focus this window first. " + WINDOW_HELP}},
             ("text",),
         ),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "press_key",
@@ -239,7 +240,7 @@ TOOLS: list[dict[str, Any]] = [
             },
             ("key",),
         ),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "paste_text",
@@ -253,14 +254,14 @@ TOOLS: list[dict[str, Any]] = [
             {"text": {"type": "string"}, "window": {"type": "string", "description": "Focus this window first. " + WINDOW_HELP}},
             ("text",),
         ),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "focus_window",
         "title": "Focus a window",
         "description": "Bring a window to the front and give it keyboard focus.",
         "inputSchema": _schema({"window": {"type": "string", "description": WINDOW_HELP}}, ("window",)),
-        "annotations": {"idempotentHint": True, "openWorldHint": False},
+        "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
     },
     {
         "name": "manage_window",
@@ -287,14 +288,14 @@ TOOLS: list[dict[str, Any]] = [
             },
             ("action",),
         ),
-        "annotations": {"openWorldHint": False},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": False},
     },
     {
         "name": "switch_workspace",
         "title": "Switch workspace",
         "description": "Go to a workspace by number or name; also \"next\", \"previous\", \"last\" and \"special:<name>\" for Omarchy's scratchpads.",
         "inputSchema": _schema({"workspace": {"type": "string", "description": "e.g. \"2\", \"next\" or \"special:scratchpad\"."}}, ("workspace",)),
-        "annotations": {"idempotentHint": True, "openWorldHint": False},
+        "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
     },
     {
         "name": "launch_app",
@@ -304,7 +305,7 @@ TOOLS: list[dict[str, Any]] = [
             "entry name; anything else is run as a shell command."
         ),
         "inputSchema": _schema({"app": {"type": "string", "description": "e.g. \"browser\", \"firefox\" or \"sleep 1; notify-send hi\"."}}, ("app",)),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "omarchy",
@@ -314,7 +315,7 @@ TOOLS: list[dict[str, Any]] = [
             "settings, anything `omarchy` offers. Use it for what no other tool covers."
         ),
         "inputSchema": _schema({"command": {"type": "string", "description": "Everything after `omarchy`, e.g. \"theme set\"."}, "timeout_s": {"type": "number", "minimum": 1, "maximum": 120, "default": 30}}, ("command",)),
-        "annotations": {"openWorldHint": True},
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True},
     },
     {
         "name": "clipboard",
@@ -329,14 +330,15 @@ TOOLS: list[dict[str, Any]] = [
                 "sensitive": {"type": "boolean", "default": False, "description": "Keep the new text out of the clipboard history."},
             }
         ),
-        "annotations": {"openWorldHint": False},
+        # Not read-only: with `text` it replaces the clipboard.
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": False},
     },
     {
         "name": "wait",
         "title": "Wait",
         "description": "Wait a moment for an animation, a page load or an app to react before looking again.",
         "inputSchema": _schema({"seconds": {"type": "number", "minimum": 0, "maximum": 20, "default": 1}}, ()),
-        "annotations": {"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False},
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
     },
 ]
 

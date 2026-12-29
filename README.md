@@ -1,5 +1,7 @@
 # Omarchy Computer Use
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/ventrion-omarchy-computer-use-wxjmng?v=f589cfc070ed0a683f7a06297f6c5888)](https://m8ven.ai/mcp/ventrion-omarchy-computer-use-wxjmng?s=readme)
+
 **[Project website](https://omarchy-computer-use.ventrion.dev)** ·
 [How it works](#how-it-works) · [Install](#installing-it-into-harnesses) ·
 [Tools](https://omarchy-computer-use.ventrion.dev#tools) · [Licence](#licence)
